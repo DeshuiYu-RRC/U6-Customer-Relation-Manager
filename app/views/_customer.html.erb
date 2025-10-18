@@ -1,0 +1,21 @@
+<div class="customer-card">
+  <div class="customer-image">
+    <% if customer.image.attached? %>
+      <%= image_tag customer.image, alt: customer.full_name, class: "customer-photo" %>
+    <% else %>
+      <%= image_tag "https://via.placeholder.com/150", alt: "No image", class: "customer-photo" %>
+    <% end %>
+  </div>
+  
+  <div class="customer-info">
+    <h3 class="customer-name"><%= customer.full_name %></h3>
+    
+    <div class="customer-details">
+      <p><strong>Phone:</strong> <%= customer.phone_number || "Not provided" %></p>
+      <p><strong>Email:</strong> <%= customer.email_address || "Not provided" %></p>
+      <% if customer.notes.present? %>
+        <p><strong>Notes:</strong> <%= customer.notes %></p>
+      <% end %>
+    </div>
+  </div>
+</div>
