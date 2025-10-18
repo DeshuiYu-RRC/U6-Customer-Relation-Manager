@@ -1,0 +1,12 @@
+<div class="container">
+  <h1>Customers (Alphabetized)</h1>
+  
+  <nav class="customer-navigation">
+    <%= link_to "All Customers", root_path, class: "nav-link" %>
+    <%= link_to "Missing Email", customers_missing_email_path, class: "nav-link" %>
+  </nav>
+
+  <div class="customers-grid">
+    <%= render @customers %>
+  </div>
+</div>
